@@ -1,0 +1,20 @@
+{
+ "_説明": "v1 本番(0.77B ffn_heavy: 24層・FFN4608・DDG×8)の設定。python scripts/v1_run.py で起動、同じコマンドで続きから再開する",
+ "_決まっていないこと": "なし(確定済み)。2026-12-18 0.77B ffn_heavy + Muon+ LR 3点検証(15M tok, mix_v1): 0.01=5.5174 / 0.02=5.3712 / 0.03=5.4092 → lr=0.02, adam_lr=0.003 確定。compiled FP8 は small で +0.0104 劣化のため不採用、G_stack (--grow 0.45) は劣化ゼロ(4.1755 vs 4.1756)で採用確定",
+ "run": "v1",
+ "compute_tokens": 12050000000,
+ "_compute_tokens": "読むデータ 500 億トークン ÷ TST で 4.15 倍に読む分",
+ "args": ["--arch", "qwen4", "--preset", "ffn_heavy", "--pattern", "DDGDDGDDGDDGDDGDDGDDGDDG",
+          "--fused-ce", "--fast", "--offload", "--batch", "1", "--accum", "32",
+          "--muon-bf16", "--muon-chunk", "4",
+          "--lr", "0.02", "--adam-lr", "0.003", "--warmup", "0.02", "--decay", "0.2",
+          "--tst", "8:0.45", "--tst-pow",
+          "--grow", "0.45", "--grow-warmup", "500",
+          "--save-every", "50", "--snap-every", "-1", "--backup-every", "0", "--eval-every", "1000", "--eval-batches", "4", "--log-every", "10",
+          "--max-mem-gb", "14.5", "--expect-tok-s", "4600", "--yield-gpu", "0.2"],
+ "_args": "65,536 トークン/更新、約 18 万 4 千ステップ。ffn_heavy (24層 FFN=4608 DDG×8, 769M) + BF16 + G_stack (--grow 0.45: 前半 45% を 12層 DDG×4 で約 8,300 tok/s、後半 55% を 24層で約 4,877 tok/s → 実効約 5,990 tok/s ≒ ローカル単体で約 23.3 日、VRAM 7.5→12.7GB)。減衰区間(最後の 20%)は mix_v1_decay.json で高品質会話・アシスタント比率を約 41% に引き上げる",
+ "muon_variant": "plus",
+ "_muon_variant": "2026-12-16 small で比較: 基準 4.2681、Muon+ 4.2586、Muon-VS 4.2802(速さは同じ)",
+ "mix_file": "data/mix_v1.json",
+ "decay_mix_file": "data/mix_v1_decay.json"
+}

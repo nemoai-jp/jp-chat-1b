@@ -1,0 +1,20 @@
+{
+ "_説明": "jpchat_v3 トークナイザの空き予約枠 (N_RESERVED=40: <|reserved_0|>〜<|reserved_39|>) の割り当て表。トークナイザや既存 .bin を作り直さずに機能タグを実戦投入する。",
+ "nsfw_levels": {
+  "0": {
+   "token": "<|reserved_0|>",
+   "name": "nsfw_0",
+   "desc": "SFW（全年齢・性的描写なし）"
+  },
+  "1": {
+   "token": "<|reserved_1|>",
+   "name": "nsfw_1",
+   "desc": "微エロ・ロマンス（キス・密着・官能的表現はあるが露骨な性行為描写なし）"
+  },
+  "2": {
+   "token": "<|reserved_2|>",
+   "name": "nsfw_2",
+   "desc": "成人向け露骨描写（成人どうしの性行為描写あり。未成年性表現は nsfw_filter.py で厳格除外）"
+  }
+ }
+}

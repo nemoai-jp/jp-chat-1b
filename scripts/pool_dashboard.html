@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jp-chat-1b 進捗</title>
+<style>
+:root {
+  --bg: #f7f7f5; --card: #ffffff; --fg: #1d1d1b; --muted: #6b6b66; --line: #e3e3de;
+  --done: #2f8f5b; --run: #2f6fd6; --wait: #c9c9c2; --fail: #c8463d; --bar: #ecece7;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --card: #1f1f1d; --fg: #ececea; --muted: #9a9a94; --line: #33332f;
+          --done: #49b07a; --run: #5b93f0; --wait: #4a4a45; --fail: #e0675e; --bar: #2c2c29; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+       font: 14px/1.5 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 20px 16px 40px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+.sub { color: var(--muted); font-size: 12px; margin-bottom: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.stat .k { color: var(--muted); font-size: 12px; }
+.stat .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar { height: 10px; background: var(--bar); border-radius: 5px; overflow: hidden; display: flex; }
+.bar > div { height: 100%; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 12px; margin-top: 8px; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+td.num { font-variant-numeric: tabular-nums; text-align: right; }
+.mini { width: 140px; height: 6px; background: var(--bar); border-radius: 3px; overflow: hidden; display: inline-block; vertical-align: middle; }
+.mini > div { height: 100%; background: var(--run); }
+.off { color: var(--fail); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18px, 1fr)); gap: 3px; }
+.cell { aspect-ratio: 1; border-radius: 3px; background: var(--wait); position: relative; overflow: hidden; }
+.cell.done { background: var(--done); } .cell.failed { background: var(--fail); }
+.cell.running { background: var(--bar); } .cell.running > i { position: absolute; left: 0; bottom: 0; width: 100%; background: var(--run); }
+h2 { font-size: 14px; margin: 0 0 10px; }
+.chip { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.run { color: var(--run); border-color: var(--run); } .chip.done { color: var(--done); border-color: var(--done); }
+.chip.wait { color: var(--muted); } .chip.fail { color: var(--fail); border-color: var(--fail); }
+.task { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.task:last-child { border-bottom: 0; }
+.task .t { font-weight: 600; } .task .d { grid-column: 2; color: var(--muted); font-size: 12px; }
+.task .p { grid-column: 2; }
+.muted { color: var(--muted); }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>jp-chat-1b の進み具合</h1>
+  <div class="sub" id="sub">読み込み中…</div>
+
+  <div class="card">
+    <h2>作業の一覧 <span class="muted" id="tasksUpd" style="font-weight:400;font-size:12px"></span></h2>
+    <div id="tasks"></div>
+  </div>
+
+  <div class="card">
+    <h2>学習の実験</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>条件</th><th>状態</th><th></th><th class="num">ステップ</th><th class="num">損失</th>
+        <th class="num">トークン/秒</th><th class="num">残り</th><th class="num">検証 1周</th><th class="num">2周</th>
+        <th class="num">Web</th><th class="num">青空</th><th class="num">会話</th></tr></thead>
+      <tbody id="exps"></tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>合成データ</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>作業</th><th class="num">件数</th><th class="num">文字</th><th class="num">最終更新</th></tr></thead>
+      <tbody id="synth"></tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>トークン化</h2>
+    <div class="stats" id="tokstats"></div>
+    <div style="margin-top:14px" class="bar" id="tokbar"></div>
+    <div class="scroll" style="margin-top:12px"><table>
+      <thead><tr><th>データ</th><th></th><th class="num">パート</th><th class="num">トークン</th></tr></thead>
+      <tbody id="tokdirs"></tbody>
+    </table></div>
+  </div>
+
+  <h2 style="margin-top:18px">選別</h2>
+  <div class="card">
+    <div class="stats" id="stats"></div>
+    <div style="margin-top:14px" class="bar" id="bar"></div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--done)"></span>完了</span>
+      <span><span class="dot" style="background:var(--run)"></span>処理中</span>
+      <span><span class="dot" style="background:var(--wait)"></span>待ち</span>
+      <span><span class="dot" style="background:var(--fail)"></span>失敗</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ワーカー</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>名前</th><th>状態</th><th>処理中</th><th></th><th class="num">完了</th></tr></thead>
+      <tbody id="workers"></tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>シャード</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+<script>
+const fmt = n => n == null ? "—" : n.toLocaleString("ja-JP");
+const big = n => n >= 1e9 ? (n / 1e9).toFixed(2) + "B" : n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : fmt(n);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+async function tick() {
+  let s;
+  try { s = await (await fetch("/status", {cache: "no-store"})).json(); }
+  catch (e) { document.getElementById("sub").textContent = "親に接続できません(再試行中)"; return; }
+  const runProg = s.jobs.filter(j => j.status === "running").reduce((a, j) => a + (j.progress || 0), 0);
+  const pct = s.total ? (s.done + runProg) / s.total * 100 : 0;
+  const elapsed = (s.now - s.started) / 3600;
+  document.getElementById("sub").textContent =
+    `更新 ${new Date(s.now * 1000).toLocaleTimeString("ja-JP")} ・ 開始から ${elapsed.toFixed(1)} 時間 ・ 5秒ごとに自動更新`;
+  const stats = [
+    ["進み具合", pct.toFixed(1) + "%"],
+    ["完了 / 全体", `${s.done} / ${s.total}`],
+    ["処理中", s.running], ["失敗", s.failed],
+    ["候補の文書", big(s.kept)], ["候補の文字", big(s.chars)],
+    ["候補のトークン(推定)", big(Math.round(s.chars / 2.2))],
+    ["1時間あたり", s.per_hour + " シャード"],
+    ["残り時間(推定)", s.eta_h == null ? "—" : s.eta_h.toFixed(1) + " 時間"],
+  ];
+  document.getElementById("stats").innerHTML =
+    stats.map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join("");
+  const w = n => (n / s.total * 100) + "%";
+  const waiting = s.total - s.done - s.running - s.failed;
+  document.getElementById("bar").innerHTML =
+    `<div style="width:${w(s.done)};background:var(--done)"></div>` +
+    `<div style="width:${w(s.running)};background:var(--run)"></div>` +
+    `<div style="width:${w(s.failed)};background:var(--fail)"></div>` +
+    `<div style="width:${w(waiting)};background:var(--wait)"></div>`;
+  document.getElementById("workers").innerHTML = s.workers.map(x => {
+    const r = x.running[0];
+    const state = x.alive ? "接続中" : `<span class="off">途切れ(${Math.round(x.last_seen_s / 60)}分前)</span>`;
+    const cur = r ? `${esc(r.shard)} ・ ${esc(r.stage)}` : "—";
+    const prog = r ? `<span class="mini"><div style="width:${(r.progress * 100).toFixed(0)}%"></div></span> ${(r.progress * 100).toFixed(0)}%` : "";
+    return `<tr><td>${esc(x.name)}</td><td>${state}</td><td>${cur}</td><td>${prog}</td><td class="num">${x.done}</td></tr>`;
+  }).join("") || `<tr><td colspan="5" style="color:var(--muted)">まだワーカーが接続していません</td></tr>`;
+  document.getElementById("grid").innerHTML = s.jobs.map(j => {
+    const tip = `${j.shard} ・ ${j.status}${j.worker ? " ・ " + j.worker : ""}${j.kept ? " ・ 候補 " + fmt(j.kept) : ""}${j.error ? " ・ " + j.error : ""}`;
+    const fill = j.status === "running" ? `<i style="height:${(j.progress * 100).toFixed(0)}%"></i>` : "";
+    return `<div class="cell ${j.status}" title="${esc(tip)}">${fill}</div>`;
+  }).join("");
+}
+async function tickTok() {
+  let t;
+  try { t = await (await fetch("/tok", {cache: "no-store"})).json(); } catch (e) { return; }
+  const active = t.dirs.filter(d => d.done < d.parts);
+  const main = active[0] || t.dirs.find(d => d.name === "web") || t.dirs[0];
+  if (!main) return;
+  const pct = main.parts ? main.done / main.parts * 100 : 0;
+  const eta = main.eta_min == null ? "—" : main.eta_min === 0 ? "完了" :
+    main.eta_min >= 60 ? (main.eta_min / 60).toFixed(1) + " 時間" : Math.round(main.eta_min) + " 分";
+  const total = t.dirs.reduce((a, d) => a + d.tokens, 0);
+  const stats = [
+    ["処理中のデータ", main.name], ["進み具合", pct.toFixed(1) + "%"],
+    ["パート", `${fmt(main.done)} / ${fmt(main.parts)}`],
+    ["トークン", big(main.tokens)], ["見込み", big(main.est_tokens)],
+    ["1分あたり", main.per_min.toFixed(1) + " パート"], ["残り時間(推定)", eta],
+    ["全データの合計", big(total)],
+  ];
+  document.getElementById("tokstats").innerHTML =
+    stats.map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join("");
+  document.getElementById("tokbar").innerHTML =
+    `<div style="width:${pct}%;background:var(--done)"></div><div style="width:${100 - pct}%;background:var(--wait)"></div>`;
+  document.getElementById("tokdirs").innerHTML = t.dirs.map(d => {
+    const p = d.parts ? d.done / d.parts * 100 : 0;
+    return `<tr><td>${esc(d.name)}</td><td><span class="mini"><div style="width:${p.toFixed(0)}%;background:${p >= 100 ? "var(--done)" : "var(--run)"}"></div></span></td>` +
+      `<td class="num">${fmt(d.done)} / ${fmt(d.parts)}</td><td class="num">${big(d.tokens)}</td></tr>`;
+  }).join("");
+}
+const ago = (now, t) => t == null ? "—" : (now - t < 90 ? Math.round(now - t) + "秒前" :
+  now - t < 5400 ? Math.round((now - t) / 60) + "分前" : (now - t < 172800 ? ((now - t) / 3600).toFixed(1) + "時間前" : Math.round((now - t) / 86400) + "日前"));
+const dur = m => m == null ? "—" : m >= 60 ? (m / 60).toFixed(1) + "時間" : Math.round(m) + "分";
+const v4 = x => x == null ? "—" : x.toFixed(3);
+const CHIP = {running: ["run", "実行中"], done: ["done", "完了"], waiting: ["wait", "待ち"], failed: ["fail", "失敗"],
+              paused: ["wait", "保留"], planned: ["wait", "予定"]};
+
+async function tickTasks() {
+  let t; try { t = await (await fetch("/tasks", {cache: "no-store"})).json(); } catch (e) { return; }
+  document.getElementById("tasksUpd").textContent = t.updated ? "・ 更新 " + new Date(t.updated * 1000).toLocaleString("ja-JP") : "";
+  document.getElementById("tasks").innerHTML = (t.tasks || []).map(x => {
+    const [cls, label] = CHIP[x.status] || ["wait", x.status];
+    const prog = x.progress != null ? `<div class="p"><span class="mini" style="width:100%;max-width:320px"><div style="width:${(x.progress * 100).toFixed(0)}%;background:var(--${cls === "done" ? "done" : "run"})"></div></span> ${(x.progress * 100).toFixed(0)}%</div>` : "";
+    return `<div class="task"><span class="chip ${cls}">${label}</span><span class="t">${esc(x.name)}</span>` +
+      (x.detail ? `<div class="d">${esc(x.detail)}</div>` : "") + prog + `</div>`;
+  }).join("") || `<div class="muted">作業はありません</div>`;
+}
+
+async function tickExp() {
+  let e; try { e = await (await fetch("/exp", {cache: "no-store"})).json(); } catch (err) { return; }
+  const runs = e.runs.filter(r => !r.name.startsWith("smoke"));
+  document.getElementById("exps").innerHTML = runs.map(r => {
+    const st = r.running ? ["run", "実行中"] : r.done ? ["done", "完了"] : r.step ? ["wait", "途中"] : ["wait", "待ち"];
+    const p = r.step / r.total * 100;
+    const v = r.val || {};
+    return `<tr><td>${esc(r.name)}</td><td><span class="chip ${st[0]}">${st[1]}</span></td>` +
+      `<td><span class="mini" style="width:90px"><div style="width:${p.toFixed(0)}%;background:var(--${r.done ? "done" : "run"})"></div></span></td>` +
+      `<td class="num">${fmt(r.step)} / ${fmt(r.total)}</td><td class="num">${v4(r.loss)}</td>` +
+      `<td class="num">${r.running ? fmt(r.tok_s) : "—"}</td><td class="num">${dur(r.eta_min)}</td>` +
+      `<td class="num">${v4(v["val@1"] ?? v["val"])}</td><td class="num">${v4(v["val@2"])}</td>` +
+      `<td class="num">${v4(v["val/web@1"])}</td><td class="num">${v4(v["val/aozora@1"])}</td><td class="num">${v4(v["val/rpd-filtered@1"])}</td></tr>`;
+  }).join("") || `<tr><td colspan="12" class="muted">実験はまだありません</td></tr>`;
+}
+
+async function tickSynth() {
+  let y; try { y = await (await fetch("/synth", {cache: "no-store"})).json(); } catch (err) { return; }
+  document.getElementById("synth").innerHTML = y.tasks.map(t =>
+    `<tr><td>${esc(t.task)}</td><td class="num">${fmt(t.rows)}</td><td class="num">${big(t.chars)}</td><td class="num">${ago(y.now, t.updated)}</td></tr>`
+  ).join("") || `<tr><td colspan="4" class="muted">まだありません</td></tr>`;
+}
+
+tick(); tickTok(); tickTasks(); tickExp(); tickSynth();
+setInterval(tick, 5000);
+setInterval(tickTok, 5000);
+setInterval(tickTasks, 5000);
+setInterval(tickExp, 5000);
+setInterval(tickSynth, 15000);
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets & local credentials
+.env
+.env.*
+.mcp.json
+
+# Cloud runner, memos, reports, research notes, and shared notes
+/cloud/
+/reports/
+/research_notes/
+/share/
+*.md
+!/README.md
+
+# Large checkpoints, weights, tools, and local script backups
+/ckpt/
+/models/
+/tools/
+/scripts/_bak_*/
+/scripts/*_before_*.py
+
+# Data directory: ignore all corpora, logs, tokenized binaries, memos, and benchmark results;
+# whitelist only training/experiment mix configs and tokenizer metadata.
+/data/*
+!/data/mix_v1.json
+!/data/mix_v1_decay.json
+!/data/exp_sources.json
+!/data/tokenizers/
+/data/tokenizers/*
+!/data/tokenizers/reserved_map.json
+!/data/tokenizers/jpchat_v3/
+/data/tokenizers/jpchat_v3/*
+!/data/tokenizers/jpchat_v3/tokenizer_config.json
+!/data/tokenizers/jpchat_v3/LICENSE.sarashina
+
+# General binary / artifact / log / OS safeguards
+*.pt
+*.pth
+*.bin
+*.gguf
+*.safetensors
+*.model
+*.npz
+*.npy
+*.pkl
+*.parquet
+*.arrow
+*.tar
+*.tar.gz
+*.zip
+*.7z
+*.log
+*.tmp
+*.bak
+*.nsys-rep
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db

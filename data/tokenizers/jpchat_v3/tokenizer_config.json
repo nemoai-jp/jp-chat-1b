@@ -1,0 +1,1195 @@
+{
+ "add_bos_token": false,
+ "add_dummy_prefix_space": false,
+ "add_eos_token": false,
+ "add_prefix_space": false,
+ "added_tokens_decoder": {
+  "0": {
+   "content": "<unk>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "1": {
+   "content": "<s>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "2": {
+   "content": "</s>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "3": {
+   "content": "<pad>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "4": {
+   "content": "<sep>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "5": {
+   "content": "<mask>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "6": {
+   "content": "<cls>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "7": {
+   "content": "<|system|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "8": {
+   "content": "<|assistant|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "9": {
+   "content": "<|user|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "10": {
+   "content": "<|available_tools|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "11": {
+   "content": "<|tool_calls|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "12": {
+   "content": "<|tool_results|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "13": {
+   "content": "<|code|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "14": {
+   "content": "<|file|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102397": {
+   "content": "<|prefix|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102398": {
+   "content": "<|suffix|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102399": {
+   "content": "<|middle|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102400": {
+   "content": "<|memory|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102401": {
+   "content": "<|memory_end|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102402": {
+   "content": "<|mem_slot|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102403": {
+   "content": "<|think|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102404": {
+   "content": "<|think_end|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102405": {
+   "content": "<|tool_call|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102406": {
+   "content": "<|tool_call_end|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102407": {
+   "content": "<|next_doc|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102408": {
+   "content": "<|casual_0|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102409": {
+   "content": "<|casual_1|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102410": {
+   "content": "<|casual_2|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102411": {
+   "content": "<|casual_3|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102412": {
+   "content": "<|casual_4|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102413": {
+   "content": "<|polite_0|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102414": {
+   "content": "<|polite_1|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102415": {
+   "content": "<|polite_2|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102416": {
+   "content": "<|dialog_0|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102417": {
+   "content": "<|dialog_1|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102418": {
+   "content": "<|dialog_2|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102419": {
+   "content": "<|dialog_3|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102420": {
+   "content": "<|narrative_0|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102421": {
+   "content": "<|narrative_1|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102422": {
+   "content": "<|narrative_2|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102423": {
+   "content": "<|narrative_3|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102424": {
+   "content": "<|expressive_0|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102425": {
+   "content": "<|expressive_1|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102426": {
+   "content": "<|expressive_2|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102427": {
+   "content": "<|expressive_3|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102428": {
+   "content": "<|lines_0|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102429": {
+   "content": "<|lines_1|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102430": {
+   "content": "<|lines_2|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102431": {
+   "content": "<|emoji_0|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102432": {
+   "content": "<|emoji_1|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102433": {
+   "content": "<|genre_diary|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102434": {
+   "content": "<|genre_chat|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102435": {
+   "content": "<|genre_story|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102436": {
+   "content": "<|genre_howto|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102437": {
+   "content": "<|genre_news|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102438": {
+   "content": "<|genre_ad|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102439": {
+   "content": "<|genre_list|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102440": {
+   "content": "<|genre_other|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102441": {
+   "content": "<|char_ojousama|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102442": {
+   "content": "<|char_servant|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102443": {
+   "content": "<|char_aneki|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102444": {
+   "content": "<|char_gal|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102445": {
+   "content": "<|char_otaku|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102446": {
+   "content": "<|char_chuuni|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102447": {
+   "content": "<|char_samurai|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102448": {
+   "content": "<|char_lolibaba|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102449": {
+   "content": "<|char_senpai|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102450": {
+   "content": "<|char_kouhai|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102451": {
+   "content": "<|char_osananajimi|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102452": {
+   "content": "<|char_sabasaba|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102453": {
+   "content": "<|char_humid|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102454": {
+   "content": "<|char_tsundere|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102455": {
+   "content": "<|char_yandere|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102456": {
+   "content": "<|char_cool|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102457": {
+   "content": "<|char_quiet|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102458": {
+   "content": "<|char_genki|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102459": {
+   "content": "<|char_ottori|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102460": {
+   "content": "<|char_tennen|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102461": {
+   "content": "<|char_amaenbo|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102462": {
+   "content": "<|char_dokuzetsu|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102463": {
+   "content": "<|char_sarcastic|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102464": {
+   "content": "<|char_sewayaki|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102465": {
+   "content": "<|char_inkya|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102466": {
+   "content": "<|char_youkya|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102467": {
+   "content": "<|char_majime|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102468": {
+   "content": "<|char_charai|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102469": {
+   "content": "<|char_koakuma|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102470": {
+   "content": "<|char_bosei|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102471": {
+   "content": "<|char_kansai|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102472": {
+   "content": "<|char_hakata|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102473": {
+   "content": "<|char_tohoku|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102474": {
+   "content": "<|char_kyoto|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102475": {
+   "content": "<|char_keigo|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102476": {
+   "content": "<|char_tameguchi|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102477": {
+   "content": "<|char_hyper|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102478": {
+   "content": "<|char_yurui|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102479": {
+   "content": "<|char_taigen|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102480": {
+   "content": "<|char_kaomoji|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102481": {
+   "content": "<|char_lover|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102482": {
+   "content": "<|char_bestie|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102483": {
+   "content": "<|char_sibling|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102484": {
+   "content": "<|char_master|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102485": {
+   "content": "<|char_mentor|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102486": {
+   "content": "<|char_stranger|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102487": {
+   "content": "<|mode_assistant|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102488": {
+   "content": "<|reserved_0|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102489": {
+   "content": "<|reserved_1|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102490": {
+   "content": "<|reserved_2|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102491": {
+   "content": "<|reserved_3|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102492": {
+   "content": "<|reserved_4|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102493": {
+   "content": "<|reserved_5|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102494": {
+   "content": "<|reserved_6|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102495": {
+   "content": "<|reserved_7|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102496": {
+   "content": "<|reserved_8|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102497": {
+   "content": "<|reserved_9|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102498": {
+   "content": "<|reserved_10|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102499": {
+   "content": "<|reserved_11|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102500": {
+   "content": "<|reserved_12|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102501": {
+   "content": "<|reserved_13|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102502": {
+   "content": "<|reserved_14|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102503": {
+   "content": "<|reserved_15|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102504": {
+   "content": "<|reserved_16|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102505": {
+   "content": "<|reserved_17|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102506": {
+   "content": "<|reserved_18|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102507": {
+   "content": "<|reserved_19|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102508": {
+   "content": "<|reserved_20|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102509": {
+   "content": "<|reserved_21|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102510": {
+   "content": "<|reserved_22|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102511": {
+   "content": "<|reserved_23|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102512": {
+   "content": "<|reserved_24|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102513": {
+   "content": "<|reserved_25|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102514": {
+   "content": "<|reserved_26|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102515": {
+   "content": "<|reserved_27|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102516": {
+   "content": "<|reserved_28|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102517": {
+   "content": "<|reserved_29|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102518": {
+   "content": "<|reserved_30|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102519": {
+   "content": "<|reserved_31|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102520": {
+   "content": "<|reserved_32|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102521": {
+   "content": "<|reserved_33|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102522": {
+   "content": "<|reserved_34|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102523": {
+   "content": "<|reserved_35|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102524": {
+   "content": "<|reserved_36|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102525": {
+   "content": "<|reserved_37|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102526": {
+   "content": "<|reserved_38|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  },
+  "102527": {
+   "content": "<|reserved_39|>",
+   "lstrip": false,
+   "rstrip": false,
+   "normalized": false,
+   "single_word": false,
+   "special": true
+  }
+ },
+ "bos_token": "<s>",
+ "clean_up_tokenization_spaces": false,
+ "cls_token": "<cls>",
+ "do_lower_case": false,
+ "eos_token": "</s>",
+ "extra_ids": 0,
+ "keep_accents": true,
+ "legacy": false,
+ "mask_token": "<mask>",
+ "model_max_length": 1000000000000000019884624838656,
+ "pad_token": "<pad>",
+ "padding_side": "left",
+ "sep_token": "<sep>",
+ "sp_model_kwargs": {},
+ "spaces_between_special_tokens": false,
+ "tokenizer_class": "LlamaTokenizer",
+ "unk_token": "<unk>",
+ "use_default_system_prompt": false,
+ "chat_template": "{% for m in messages %}{% if m['role'] == 'system' %}<|system|>{{ m['content'] }}</s>{% elif m['role'] == 'user' %}<|user|>{{ m['content'] }}</s>{% elif m['role'] == 'assistant' %}<|assistant|>{{ m['content'] }}</s>{% elif m['role'] == 'tool' %}<|tool_results|>{{ m['content'] }}</s>{% endif %}{% endfor %}{% if add_generation_prompt %}<|assistant|>{% endif %}"
+}
